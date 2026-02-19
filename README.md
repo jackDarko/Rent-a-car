@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CarsAngular
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
@@ -57,3 +58,7 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+=======
+# Rent-a-car
+app for a rent cars with c# and angular
+>>>>>>> 36fc7138a8e584dd531a512797803f6c78cce55e
