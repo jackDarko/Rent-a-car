@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="RentaCar.data/RentaCar.data.csproj" Id="9d1b66c9-9d94-43a2-8e4f-62f406ad3433" />
+  <Project Path="RentaCar.Model/RentaCar.Model.csproj" Id="ac750f18-ce1f-450d-92e7-0e7edcdce28a" />
   <Project Path="RENTcARS/RENTcARS.csproj" />
 </Solution>
