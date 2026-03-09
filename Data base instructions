@@ -1,0 +1,37 @@
+1️⃣ Clonar el repositorio
+git clone <url-del-repo>
+cd carsAngular
+
+Ahora tendrá el archivo:
+
+database/schema.sql
+2️⃣ Crear la base de datos en PostgreSQL
+
+En la terminal:
+
+createdb CarsDB
+
+Esto crea una base vacía.
+
+3️⃣ Ejecutar el archivo schema.sql
+
+Luego debe correr:
+
+psql -U postgres -d CarsDB -f database/schema.sql
+
+Esto hará automáticamente:
+
+✅ crear todas las tablas
+✅ crear relaciones
+✅ crear constraints
+
+📊 Resultado
+
+Después de ejecutar eso, su PostgreSQL tendrá:
+
+CarsDB
+ └ public
+     ├ users
+     ├ cars
+     ├ reservations
+     └ etc...
