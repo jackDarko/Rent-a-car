@@ -1,12 +1,23 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-
+import { HttpClientModule } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+import { Cars } from './cars';
+   
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, CommonModule, HttpClientModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
+//aqui inyectamos el servicio de cars para consumir la api, y luego en el constructor hacemos la consulta a la api y guardamos los datos en la variable carros para mostrarlos en el html
 export class App {
-  protected readonly title = signal('carsAngular');
+  CarService = inject(Cars);
+  carros : any[] = [];
+
+  constructor() {
+    this.CarService.GetCars().subscribe(datos => {
+      this.carros = datos;
+   });
+  }
 }
