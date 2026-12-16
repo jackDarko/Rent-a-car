@@ -1,0 +1,8 @@
+<h1>Rent Your <br>
+         <span style="color: rgb(54, 98, 243);">Perfect</span> Car <br>
+        Today</h1>
+            <p>Experience the freedom of the road with our premium fleet. Simple booking, transparent pricing, and 24/7 roadside support.</p>
+            <div class="buttons">
+                <button>Browse Cars</button>
+                <button>Contact Us</button>
+            </div>

@@ -3,10 +3,14 @@ import { RouterOutlet } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { Cars } from './cars';
+import {Home} from './home/home';
+import { Nav} from './nav/nav';
+import { Filtler } from './filtler/filtler';
+
    
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, CommonModule, HttpClientModule],
+  imports: [RouterOutlet, CommonModule, HttpClientModule, Home, Nav, Filtler],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

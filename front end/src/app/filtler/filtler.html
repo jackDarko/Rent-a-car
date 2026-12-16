@@ -1,0 +1,82 @@
+<div class="container">
+
+  <!-- SIDEBAR FILTROS -->
+  <div class="sidebar">
+
+    <h3>Filters</h3>
+
+    <!-- PRECIO -->
+    <div class="filter-group">
+      <label>Price Range</label>
+      <input class="range" type="range" min="1" max="500" [(ngModel)]="maxPrice">
+      <br>
+      <span>$0 - ${{ maxPrice }}</span>
+    </div>
+
+    <!-- TRANSMISIÓN -->
+    <div class="filter-group">
+      <label>Transmission</label>
+      <div>
+        <input type="radio" name="trans" (change)="setTransmission('Automatic')"> Automatic
+      </div>
+      <div>
+        <input type="radio" name="trans" (change)="setTransmission('Manual')"> Manual
+      </div>
+    </div>
+
+    <!-- COMBUSTIBLE -->
+    <div class="filter-group">
+      <label>Fuel Type</label>
+      <div *ngFor="let fuel of fuelTypes">
+        <input class="" type="checkbox" (change)="toggleFuel(fuel)"> {{ fuel }}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="content">
+
+    <h2>Available Fleet</h2>
+
+    <div class="grid">
+      <div class="card" *ngFor="let car of paginatedCars">
+
+        <div class="image-container">
+          <img [src]="car.imageUrl" alt="car">
+          <span class="badge">Available</span>
+        </div>
+
+        <div class="card-body">
+          <h3>{{ car.brand }} {{ car.model }}</h3>
+
+          <p class="price">${{ car.pricePerDay }} <span>/day</span></p>
+
+          <div class="details">
+            <span>{{ car.transmission }}</span>
+            <span>{{ car.fuelType }}</span>
+            <span>{{ car.passengers }} Seats</span>
+          </div>
+
+          <button>View Details →</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PAGINACIÓN -->
+    <div class="pagination">
+      <button (click)="prevPage()" [disabled]="currentPage === 1">‹</button>
+
+      <button *ngFor="let page of totalPagesArray"
+              (click)="goToPage(page)"
+              [class.active]="page === currentPage">
+        {{ page }}
+      </button>
+
+      <button (click)="nextPage()" [disabled]="currentPage === totalPages">›</button>
+    </div>
+
+  </div>
+
+</div>
