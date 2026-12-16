@@ -1,6 +1,0 @@
-@RENTcARS_HostAddress = http://localhost:5126
-
-GET {{RENTcARS_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
