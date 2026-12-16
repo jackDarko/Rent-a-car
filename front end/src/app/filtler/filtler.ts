@@ -1,7 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Cars } from '../cars';
 import { FormsModule } from '@angular/forms';
+
 
 @Component({
   selector: 'app-filtler',
@@ -9,15 +10,17 @@ import { FormsModule } from '@angular/forms';
   imports: [CommonModule,FormsModule],
   templateUrl: './filtler.html',
   styleUrl: './filtler.css',
+  
 })
 export class Filtler {
 
   CarService = inject(Cars);
+  private cdr = inject(ChangeDetectorRef);
 
   carros: any[] = [];
 
   currentPage: number = 1; // 🔥 IMPORTANTE (antes estaba en 2)
-  itemsPerPage: number = 150;
+  itemsPerPage: number = 12;
 
   // 🔥 FILTROS
   maxPrice: number = 500;
@@ -102,5 +105,6 @@ export class Filtler {
       this.selectedFuels.push(fuel);
     }
     this.currentPage = 1; // reset
+    this.cdr.markForCheck();
   }
 }
