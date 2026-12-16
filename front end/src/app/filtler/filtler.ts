@@ -17,7 +17,7 @@ export class Filtler {
   carros: any[] = [];
 
   currentPage: number = 1; // 🔥 IMPORTANTE (antes estaba en 2)
-  itemsPerPage: number = 12;
+  itemsPerPage: number = 150;
 
   // 🔥 FILTROS
   maxPrice: number = 500;
