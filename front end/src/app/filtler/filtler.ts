@@ -27,7 +27,7 @@ export class Filtler {
   selectedTransmission: string = '';
   selectedFuels: string[] = [];
 
-  fuelTypes = ['Electric', 'Hybrid', 'Petrol', 'Diesel'];
+  fuelTypes = ['Electric', 'Hybrid', 'Gasoline', 'Diesel'];
 
   constructor() {
     this.CarService.GetCars().subscribe(datos => {
@@ -37,6 +37,8 @@ export class Filtler {
       this.carros = datos.$values ? datos.$values : datos;
 
       this.currentPage = 1; // 🔥 reset al cargar
+      this.cdr.markForCheck();
+
     });
   }
 
@@ -105,6 +107,6 @@ export class Filtler {
       this.selectedFuels.push(fuel);
     }
     this.currentPage = 1; // reset
-    this.cdr.markForCheck();
+    
   }
 }
