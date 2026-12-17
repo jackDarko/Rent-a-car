@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Cars } from '../cars';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-filtler',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './filtler.html',
   styleUrl: './filtler.css',
 })
@@ -14,65 +14,83 @@ export class Filtler {
 
   CarService = inject(Cars);
 
-  carros: any[] = [];
+  carros = signal<any[]>([]);
 
-  currentPage: number = 1; // 🔥 IMPORTANTE (antes estaba en 2)
+  currentPage: number = 1;
   itemsPerPage: number = 12;
 
-  // 🔥 FILTROS
+  // FILTROS
   maxPrice: number = 500;
   selectedTransmission: string = '';
   selectedFuels: string[] = [];
 
-  fuelTypes = ['Electric', 'Hybrid', 'Petrol', 'Diesel'];
+  fuelTypes = ['Electric', 'Hybrid', 'Gasoline', 'Diesel'];
 
   constructor() {
-    this.CarService.GetCars().subscribe(datos => {
-      console.log(datos);
+    this.CarService.GetCars().subscribe({
+      next: (datos) => {
+        const vehicles = datos.$values ?? datos;
 
-      // ⚠️ por si viene de .NET con $values
-      this.carros = datos.$values ? datos.$values : datos;
+        this.currentPage = 1;
+        this.carros.set(vehicles);
 
-      this.currentPage = 1; // 🔥 reset al cargar
+        console.log('Vehículos recibidos:', vehicles.length);
+      },
+      error: (error) => {
+        console.error('Error al cargar vehículos:', error);
+      }
     });
   }
 
-  // 🔥 TOTAL PÁGINAS (CON FILTRO)
+  // TOTAL DE PÁGINAS
   get totalPages(): number {
     return Math.ceil(this.filteredCars.length / this.itemsPerPage);
   }
 
   get totalPagesArray(): number[] {
-    return Array(this.totalPages).fill(0).map((_, i) => i + 1);
+    return Array.from(
+      { length: this.totalPages },
+      (_, i) => i + 1
+    );
   }
 
-  // 🔥 FILTRO CENTRAL (AQUÍ PASA TODO)
+  // FILTRO CENTRAL
   get filteredCars() {
-    let filtered = this.carros;
+    let filtered = this.carros();
 
     // PRECIO
-    filtered = filtered.filter(car => car.pricePerDay <= this.maxPrice);
+    filtered = filtered.filter(
+      car => car.pricePerDay <= this.maxPrice
+    );
 
     // TRANSMISIÓN
     if (this.selectedTransmission) {
-      filtered = filtered.filter(car => car.transmission === this.selectedTransmission);
+      filtered = filtered.filter(
+        car => car.transmission === this.selectedTransmission
+      );
     }
 
     // COMBUSTIBLE
     if (this.selectedFuels.length > 0) {
-      filtered = filtered.filter(car => this.selectedFuels.includes(car.fuelType));
+      filtered = filtered.filter(
+        car => this.selectedFuels.includes(car.fuelType)
+      );
     }
 
     return filtered;
   }
 
-  // 🔥 PAGINACIÓN SOBRE FILTRADOS
+  // PAGINACIÓN
   get paginatedCars() {
     const start = (this.currentPage - 1) * this.itemsPerPage;
-    return this.filteredCars.slice(start, start + this.itemsPerPage);
+
+    return this.filteredCars.slice(
+      start,
+      start + this.itemsPerPage
+    );
   }
 
-  // 🔥 NAVEGACIÓN
+  // NAVEGACIÓN
   goToPage(page: number) {
     this.currentPage = page;
   }
@@ -89,18 +107,28 @@ export class Filtler {
     }
   }
 
-  // 🔥 EVENTOS DE FILTRO
-  setTransmission(type: string) {
-    this.selectedTransmission = type;
-    this.currentPage = 1; // reset
+  // FILTRO DE PRECIO
+  setMaxPrice(price: number) {
+    this.maxPrice = Number(price);
+    this.currentPage = 1;
   }
 
+  // FILTRO DE TRANSMISIÓN
+  setTransmission(type: string) {
+    this.selectedTransmission = type;
+    this.currentPage = 1;
+  }
+
+  // FILTRO DE COMBUSTIBLE
   toggleFuel(fuel: string) {
     if (this.selectedFuels.includes(fuel)) {
-      this.selectedFuels = this.selectedFuels.filter(f => f !== fuel);
+      this.selectedFuels = this.selectedFuels.filter(
+        f => f !== fuel
+      );
     } else {
       this.selectedFuels.push(fuel);
     }
-    this.currentPage = 1; // reset
+
+    this.currentPage = 1;
   }
 }

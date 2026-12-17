@@ -8,7 +8,12 @@
     <!-- PRECIO -->
     <div class="filter-group">
       <label>Price Range</label>
-      <input class="range" type="range" min="1" max="500" [(ngModel)]="maxPrice">
+      <input class="range"
+       type="range"
+       min="1"
+       max="500"
+       [ngModel]="maxPrice"
+       (ngModelChange)="setMaxPrice($event)">
       <br>
       <span>$0 - ${{ maxPrice }}</span>
     </div>
@@ -74,7 +79,10 @@
         {{ page }}
       </button>
 
-      <button (click)="nextPage()" [disabled]="currentPage === totalPages">›</button>
+     <button (click)="nextPage()"
+        [disabled]="currentPage >= totalPages">
+  ›
+</button>
     </div>
 
   </div>
