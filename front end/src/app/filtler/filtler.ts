@@ -29,18 +29,21 @@ export class Filtler {
 
   fuelTypes = ['Electric', 'Hybrid', 'Gasoline', 'Diesel'];
 
-  constructor() {
-    this.CarService.GetCars().subscribe(datos => {
-      console.log(datos);
+ constructor() {
+  this.CarService.GetCars().subscribe({
+    next: (datos) => {
+      this.carros = datos.$values ?? datos;
+      this.currentPage = 1;
 
-      // ⚠️ por si viene de .NET con $values
-      this.carros = datos.$values ? datos.$values : datos;
+      console.log('Vehículos recibidos:', this.carros.length);
 
-      this.currentPage = 1; // 🔥 reset al cargar
       this.cdr.markForCheck();
-
-    });
-  }
+    },
+    error: (error) => {
+      console.error('Error al cargar vehículos:', error);
+    }
+  });
+}
 
   // 🔥 TOTAL PÁGINAS (CON FILTRO)
   get totalPages(): number {
