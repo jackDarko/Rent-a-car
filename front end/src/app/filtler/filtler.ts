@@ -1,8 +1,7 @@
-import { Component, inject, ChangeDetectorRef } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Cars } from '../cars';
 import { FormsModule } from '@angular/forms';
-
 
 @Component({
   selector: 'app-filtler',
@@ -10,12 +9,10 @@ import { FormsModule } from '@angular/forms';
   imports: [CommonModule,FormsModule],
   templateUrl: './filtler.html',
   styleUrl: './filtler.css',
-  
 })
 export class Filtler {
 
   CarService = inject(Cars);
-  private cdr = inject(ChangeDetectorRef);
 
   carros: any[] = [];
 
@@ -27,23 +24,18 @@ export class Filtler {
   selectedTransmission: string = '';
   selectedFuels: string[] = [];
 
-  fuelTypes = ['Electric', 'Hybrid', 'Gasoline', 'Diesel'];
+  fuelTypes = ['Electric', 'Hybrid', 'Petrol', 'Diesel'];
 
- constructor() {
-  this.CarService.GetCars().subscribe({
-    next: (datos) => {
-      this.carros = datos.$values ?? datos;
-      this.currentPage = 1;
+  constructor() {
+    this.CarService.GetCars().subscribe(datos => {
+      console.log(datos);
 
-      console.log('Vehículos recibidos:', this.carros.length);
+      // ⚠️ por si viene de .NET con $values
+      this.carros = datos.$values ? datos.$values : datos;
 
-      this.cdr.markForCheck();
-    },
-    error: (error) => {
-      console.error('Error al cargar vehículos:', error);
-    }
-  });
-}
+      this.currentPage = 1; // 🔥 reset al cargar
+    });
+  }
 
   // 🔥 TOTAL PÁGINAS (CON FILTRO)
   get totalPages(): number {
@@ -110,6 +102,5 @@ export class Filtler {
       this.selectedFuels.push(fuel);
     }
     this.currentPage = 1; // reset
-    
   }
 }
